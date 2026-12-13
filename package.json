@@ -1,0 +1,33 @@
+{
+  "name": "livelog",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sohail-lab/livelog.git"
+  },
+  "author": "sohail",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Sohail-lab/livelog/issues"
+  },
+  "homepage": "https://github.com/Sohail-lab/livelog#readme",
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

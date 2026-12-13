@@ -1,0 +1,44 @@
+name: Deploy LiveLog
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t livelog .
+
+      - name: Run Docker container
+        run: docker compose up -d
+
+      - name: Health check
+        run: |
+          for i in {1..10}; do
+            if curl -s http://localhost:4040/health; then
+              echo "Health check passed"
+              exit 0
+            else
+              echo "Health check failed, retrying in 5 seconds..."
+              sleep 5
+            fi
+          done
+          echo "Health check failed after 10 attempts"
+          exit 1
+
+      - name: Copy to VM
+        run: |
+          ssh -i ~/.ssh/oci_key "${{ secrets.OCI_USER }}@${{ secrets.OCI_HOST }}" "mkdir -p ${{ secrets.VM_TARGET_DIR }}"
+          rsync -avz --delete "${{ github.workspace }}/" "${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}:${{ secrets.VM_TARGET_DIR }}/"
+
+      - name: Start service
+        run: |
+          ssh -i ~/.ssh/oci_key "${{ secrets.OCI_USER }}@${{ secrets.OCI_HOST }}" "sudo systemctl restart livelog.service"
+
+      - name: Verify service
+        run: |
+          ssh -i ~/.ssh/oci_key "${{ secrets.OCI_USER }}@${{ secrets.OCI_HOST }}" "sudo systemctl is-active --quiet livelog.service" "curl -s http://localhost:4040/health"
