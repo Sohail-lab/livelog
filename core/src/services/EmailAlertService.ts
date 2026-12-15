@@ -56,7 +56,7 @@ ${logBlock}
 `.trim();
 
     await this.transporter.sendMail({
-      from: `"LogSentinel" <${this.fromAddress}>`,
+      from: `"LogLive" <${this.fromAddress}>`,
       to: this.toAddress,
       subject: `[${severity}] ${appId}: ${errorLog.message.slice(0, 70)}`,
       text: body,

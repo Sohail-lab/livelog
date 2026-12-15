@@ -6,8 +6,8 @@ export class LogClient {
   private readonly timer: NodeJS.Timeout;
 
   constructor(private readonly config: LogClientConfig) {
-    const bufferSize = config.bufferSize ?? 20;
-    const flushIntervalMs = config.flushIntervalMs ?? 5000;
+    const bufferSize = config.bufferSize ?? 1;
+    const flushIntervalMs = config.flushIntervalMs ?? 1000;
 
     this.buffer = new LogBuffer(bufferSize);
     this.timer = setInterval(() => void this.flush(), flushIntervalMs);
